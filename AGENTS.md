@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Notatnik decisions
+- PDFs live in private bucket `notes-pdf` (workspace blocks public buckets); reads use signed URLs, anon SELECT policy on storage.objects allows that.
+- Single admin via `user_roles` + `has_role`; first admin created once through `/setup` server fn (service role, refuses if an admin exists). Public sign-up is disabled.
+- Uploads use XHR to Storage REST for progress events; supabase-js has none.
+- PDF viewer uses react-pdf, lazy-loaded behind ClientOnly (browser-only).
