@@ -41,7 +41,7 @@ function AdminPage() {
   const logout = async () => {
     await supabase.auth.signOut();
     toast.success("Wylogowano");
-    navigate({ to: "/", search: { q: "", cat: "", sort: "new" } });
+    navigate({ to: "/" });
   };
 
   if (state === "loading") return <div className="grid h-[70vh] place-items-center"><Loader2 className="size-8 animate-spin text-gold" /></div>;
@@ -50,7 +50,7 @@ function AdminPage() {
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <h1 className="text-2xl font-semibold">Brak dostępu</h1>
         <p className="mt-2 text-muted-foreground">Zaloguj się przyciskiem „Panel administratora” w stopce.</p>
-        <Button asChild className="mt-6"><Link to="/" search={{ q: "", cat: "", sort: "new" }}>Strona główna</Link></Button>
+        <Button asChild className="mt-6"><Link to="/">Strona główna</Link></Button>
       </div>
     );
 
@@ -296,11 +296,11 @@ function PasswordButton() {
   const [busy, setBusy] = useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pw.length < 8) return toast.error("Nowe hasło musi mieć co najmniej 8 znaków.");
+    if (pw.length < 8) { toast.error("Nowe hasło musi mieć co najmniej 8 znaków."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: pw, current_password: current } as { password: string });
     setBusy(false);
-    if (error) return toast.error("Nie udało się zmienić hasła. Sprawdź obecne hasło.");
+    if (error) { toast.error("Nie udało się zmienić hasła. Sprawdź obecne hasło."); return; }
     toast.success("Hasło zostało zmienione");
     setOpen(false); setCurrent(""); setPw("");
   };

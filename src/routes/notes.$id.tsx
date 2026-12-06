@@ -51,7 +51,7 @@ function NotePage() {
 
   const back = (
     <Button asChild variant="ghost" size="sm">
-      <Link to="/" search={{ q: "", cat: "", sort: "new" }}><ArrowLeft /> Wróć do notatek</Link>
+      <Link to="/"><ArrowLeft /> Wróć do notatek</Link>
     </Button>
   );
 

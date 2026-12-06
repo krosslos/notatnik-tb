@@ -9,13 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { categoriesQuery, notesQuery } from "@/lib/notes";
 
-type Search = { q: string; cat: string; sort: "new" | "old" };
+type Search = { q?: string; cat?: string; sort?: "new" | "old" };
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    q: typeof s["q"] === "string" ? s["q"] : "",
-    cat: typeof s["cat"] === "string" ? s["cat"] : "",
-    sort: s["sort"] === "old" ? "old" : "new",
+    ...(typeof s["q"] === "string" && s["q"] ? { q: s["q"] } : {}),
+    ...(typeof s["cat"] === "string" && s["cat"] ? { cat: s["cat"] } : {}),
+    ...(s["sort"] === "old" ? { sort: "old" as const } : {}),
   }),
   head: () => ({
     meta: [
@@ -37,13 +37,24 @@ function plural(n: number) {
 }
 
 function Index() {
-  const { q, cat, sort } = Route.useSearch();
+  const { q = "", cat = "", sort = "new" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const notes = useQuery(notesQuery);
   const cats = useQuery(categoriesQuery);
 
-  const set = (patch: Partial<Search>) =>
-    navigate({ to: ".", search: (p) => ({ ...p, ...patch }), replace: true });
+  const set = (patch: { q?: string; cat?: string; sort?: "new" | "old" }) =>
+    navigate({
+      to: ".",
+      search: (p) => {
+        const n = { ...p, ...patch };
+        return {
+          ...(n.q ? { q: n.q } : {}),
+          ...(n.cat ? { cat: n.cat } : {}),
+          ...(n.sort === "old" ? { sort: "old" as const } : {}),
+        };
+      },
+      replace: true,
+    });
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();

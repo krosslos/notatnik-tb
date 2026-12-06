@@ -30,7 +30,7 @@ function Setup() {
     try {
       await setup({ data: { email: email.trim(), password: pw } });
       toast.success("Konto administratora utworzone. Zaloguj się w stopce strony.");
-      navigate({ to: "/", search: { q: "", cat: "", sort: "new" } });
+      navigate({ to: "/" });
     } catch {
       toast.error("Nie udało się utworzyć konta (być może administrator już istnieje).");
     } finally { setBusy(false); }
