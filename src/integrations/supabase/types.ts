@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_passkeys: {
+        Row: {
+          counter: number
+          created_at: string
+          credential_id: string
+          id: string
+          last_used_at: string | null
+          public_key: string
+          transports: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          counter?: number
+          created_at?: string
+          credential_id: string
+          id?: string
+          last_used_at?: string | null
+          public_key: string
+          transports?: string[]
+          user_id: string
+        }
+        Update: {
+          counter?: number
+          created_at?: string
+          credential_id?: string
+          id?: string
+          last_used_at?: string | null
+          public_key?: string
+          transports?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -75,6 +109,50 @@ export type Database = {
           },
         ]
       }
+      passkey_challenges: {
+        Row: {
+          challenge: string
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          challenge: string
+          created_at?: string
+          expires_at: string
+          id?: string
+          kind: string
+          user_id?: string | null
+        }
+        Update: {
+          challenge?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      site_stats: {
+        Row: {
+          id: string
+          visit_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          visit_count?: number
+        }
+        Update: {
+          id?: string
+          visit_count?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -100,6 +178,10 @@ export type Database = {
     }
     Functions: {
       admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      consume_passkey_challenge: {
+        Args: { _challenge: string; _kind: string; _user_id?: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -107,6 +189,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      record_visit: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       app_role: "admin"

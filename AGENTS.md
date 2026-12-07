@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,10 +28,15 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Notatnik decisions
+
 - PDFs live in private bucket `notes-pdf` (workspace blocks public buckets); reads use signed URLs, anon SELECT policy on storage.objects allows that.
 - Single admin via `user_roles` + `has_role`; first admin created once through `/setup` server fn (service role, refuses if an admin exists). Public sign-up is disabled.
 - Uploads use XHR to Storage REST for progress events; supabase-js has none.
 - PDF viewer uses react-pdf, lazy-loaded behind ClientOnly (browser-only).
+- Only `/admin` carries a manifest-only admin PWA; there is no site-wide manifest or service worker.
+- Admin passkeys use SimpleWebAuthn with server-verified, single-use database challenges; a verified assertion exchanges for a one-time Supabase magic-link token hash.
+- Public visit counts live in `site_stats`; the browser records one visit per tab session through `recordSiteVisit`.

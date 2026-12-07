@@ -1,0 +1,26 @@
+{
+  "name": "Notatnik – panel administratora",
+  "short_name": "Notatnik Admin",
+  "description": "Osobna aplikacja do zarządzania szkolnymi notatkami PDF.",
+  "lang": "pl",
+  "start_url": "/admin?app=1",
+  "scope": "/admin",
+  "id": "/admin",
+  "display": "standalone",
+  "background_color": "#FFFBD6",
+  "theme_color": "#FDC823",
+  "icons": [
+    {
+      "src": "/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
