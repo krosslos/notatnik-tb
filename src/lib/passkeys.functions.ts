@@ -2,14 +2,13 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/browser";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import {
-  createPasskeyAuthenticationOptions,
-  createPasskeyRegistrationOptions,
-  listAdminPasskeys,
-  removeAdminPasskey,
-  savePasskeyRegistration,
-  verifyPasskeyAndCreateLogin,
-} from "./passkeys.server";
+
+// Keep WebAuthn's server-only dependency graph out of SSR route initialization.
+// Loading it lazily also lets us install its required Reflect polyfill first.
+async function passkeysServer() {
+  await import("reflect-metadata");
+  return import("./passkeys.server");
+}
 
 const registrationSchema = z.object({
   response: z.custom<RegistrationResponseJSON>(
@@ -25,6 +24,7 @@ const authenticationSchema = z.object({
 export const getPasskeyRegistrationOptions = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { createPasskeyRegistrationOptions } = await passkeysServer();
     const email =
       typeof context.claims["email"] === "string" ? context.claims["email"] : context.userId;
     const options = await createPasskeyRegistrationOptions(context.userId, email);
@@ -34,10 +34,14 @@ export const getPasskeyRegistrationOptions = createServerFn({ method: "POST" })
 export const finishPasskeyRegistration = createServerFn({ method: "POST" })
   .inputValidator((data) => registrationSchema.parse(data))
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context, data }) => savePasskeyRegistration(context.userId, data.response));
+  .handler(async ({ context, data }) => {
+    const { savePasskeyRegistration } = await passkeysServer();
+    return savePasskeyRegistration(context.userId, data.response);
+  });
 
 export const getPasskeyAuthenticationOptions = createServerFn({ method: "POST" }).handler(
   async () => {
+    const { createPasskeyAuthenticationOptions } = await passkeysServer();
     const options = await createPasskeyAuthenticationOptions();
     return options ? JSON.parse(JSON.stringify(options)) : null;
   },
@@ -45,13 +49,22 @@ export const getPasskeyAuthenticationOptions = createServerFn({ method: "POST" }
 
 export const finishPasskeyAuthentication = createServerFn({ method: "POST" })
   .inputValidator((data) => authenticationSchema.parse(data))
-  .handler(async ({ data }) => verifyPasskeyAndCreateLogin(data.response));
+  .handler(async ({ data }) => {
+    const { verifyPasskeyAndCreateLogin } = await passkeysServer();
+    return verifyPasskeyAndCreateLogin(data.response);
+  });
 
 export const getAdminPasskeys = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => listAdminPasskeys(context.userId));
+  .handler(async ({ context }) => {
+    const { listAdminPasskeys } = await passkeysServer();
+    return listAdminPasskeys(context.userId);
+  });
 
 export const deleteAdminPasskey = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context, data }) => removeAdminPasskey(context.userId, data.id));
+  .handler(async ({ context, data }) => {
+    const { removeAdminPasskey } = await passkeysServer();
+    return removeAdminPasskey(context.userId, data.id);
+  });
