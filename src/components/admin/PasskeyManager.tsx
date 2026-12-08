@@ -1,8 +1,5 @@
 import { useState } from "react";
-import {
-  startRegistration,
-  type PublicKeyCredentialCreationOptionsJSON,
-} from "@simplewebauthn/browser";
+import type { PublicKeyCredentialCreationOptionsJSON } from "@simplewebauthn/browser";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Fingerprint, Loader2, Plus, Trash2 } from "lucide-react";
@@ -31,6 +28,7 @@ export function PasskeyManager() {
           "Odcisk palca wymaga opublikowanej strony z bezpiecznym połączeniem HTTPS.",
         );
       const optionsJSON = (await getOptions()) as PublicKeyCredentialCreationOptionsJSON;
+      const { startRegistration } = await import("@simplewebauthn/browser");
       const response = await startRegistration({ optionsJSON });
       await finish({ data: { response } });
       toast.success("Odcisk palca został zapisany na tym urządzeniu");

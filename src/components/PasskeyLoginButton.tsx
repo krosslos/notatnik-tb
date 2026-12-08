@@ -1,8 +1,5 @@
 import { useState } from "react";
-import {
-  startAuthentication,
-  type PublicKeyCredentialRequestOptionsJSON,
-} from "@simplewebauthn/browser";
+import type { PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/browser";
 import { useServerFn } from "@tanstack/react-start";
 import { Fingerprint, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -24,6 +21,7 @@ export function PasskeyLoginButton({ onSuccess }: { onSuccess: () => void }) {
       const options = (await getOptions()) as PublicKeyCredentialRequestOptionsJSON | null;
       if (!options)
         throw new Error("Najpierw dodaj odcisk palca w panelu administratora na tym telefonie.");
+      const { startAuthentication } = await import("@simplewebauthn/browser");
       const response = await startAuthentication({ optionsJSON: options });
       const { tokenHash } = await finish({ data: { response } });
       const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" });
