@@ -1,3 +1,8 @@
+// SimpleWebAuthn's X.509 dependency uses tsyringe decorators during module initialization.
+// The Worker runtime does not provide the Reflect metadata API, so install it before the
+// lazily imported server entry can load any route or server-function modules.
+import "reflect-metadata";
+
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
