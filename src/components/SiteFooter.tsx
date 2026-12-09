@@ -22,7 +22,10 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border bg-gradient-soft/40">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6">
-        <p>© {new Date().getFullYear()} Notatnik. Wszystkie notatki w jednym miejscu.</p>
+        <p>
+          © {new Date().getFullYear()} Notatnik. Wszystkie notatki w jednym miejscu.
+          <span className="mt-0.5 block sm:mt-1">(c) Krzysztof Król 2026</span>
+        </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <span
             className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1.5 text-xs"
