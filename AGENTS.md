@@ -39,4 +39,5 @@ use the editor.
 - PDF viewer uses react-pdf, lazy-loaded behind ClientOnly (browser-only).
 - Only `/admin` carries a manifest-only admin PWA; there is no site-wide manifest or service worker.
 - Admin passkeys use SimpleWebAuthn with server-verified, single-use database challenges; a verified assertion exchanges for a one-time Supabase magic-link token hash.
+- Load WebAuthn libraries only on demand and call `installReflectMetadata()` before the server entry; otherwise the Worker bundle initializes X.509 before its required polyfill.
 - Public visit counts live in `site_stats`; the browser records one visit per tab session through `recordSiteVisit`.
