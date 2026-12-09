@@ -6,7 +6,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 // Keep WebAuthn's server-only dependency graph out of SSR route initialization.
 // Loading it lazily also lets us install its required Reflect polyfill first.
 async function passkeysServer() {
-  await import("reflect-metadata");
+  const { installReflectMetadata } = await import("./reflect-metadata.server");
+  installReflectMetadata();
   return import("./passkeys.server");
 }
 

@@ -1,7 +1,8 @@
-// SimpleWebAuthn's X.509 dependency uses tsyringe decorators during module initialization.
-// The Worker runtime does not provide the Reflect metadata API, so install it before the
-// lazily imported server entry can load any route or server-function modules.
-import "reflect-metadata";
+// Install this local polyfill before the lazily imported server entry. Importing the
+// external package here makes the production bundler evaluate X.509 before the polyfill.
+import { installReflectMetadata } from "./lib/reflect-metadata.server";
+
+installReflectMetadata();
 
 import "./lib/error-capture";
 
