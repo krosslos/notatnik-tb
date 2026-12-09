@@ -48,7 +48,12 @@ function safeStringify(value: unknown): string {
 }
 
 function isErrorLike(value: unknown): value is Error {
-  return value instanceof Error;
+  if (value instanceof Error) return true;
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    "message" in value &&
+    ("stack" in value || "name" in value || "status" in value || "statusCode" in value)
+  );
 }
 
 // Wrap console.error so errors logged by any layer — including h3's internal
