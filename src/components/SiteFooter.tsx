@@ -24,7 +24,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6">
         <p>
           © {new Date().getFullYear()} Notatnik. Wszystkie notatki w jednym miejscu.
-          <span className="mt-0.5 block sm:mt-1">(c) Krzysztof Król 2026</span>
+          <span className="mt-0.5 block sm:mt-1">©Krzysztof Król 2026</span>
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <span
